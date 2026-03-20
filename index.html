@@ -60,6 +60,65 @@
     }
 
     /* ============================
+       TATKAL SECTION
+    ============================ */
+    .tatkal-card {
+      background: linear-gradient(135deg, #400000, #800000, #b30000);
+      border: 1.5px solid rgba(255, 215, 0, 0.4);
+      border-radius: 18px;
+      margin: 14px 16px 0;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(179, 0, 0, 0.4);
+    }
+    .tatkal-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #000;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .tatkal-title {
+      font-size: 18px; font-weight: 800; color: #fff;
+      margin-bottom: 4px; font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+    .tatkal-date {
+      font-size: 14px; color: rgba(255,255,255,0.9);
+      margin-bottom: 12px; font-weight: 600;
+    }
+    .tatkal-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      border: none; border-radius: 12px;
+      padding: 12px;
+      color: #1a0035; font-size: 15px; font-weight: 900;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .2s;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      position: relative;
+      z-index: 2;
+    }
+    .tatkal-btn:hover { transform: scale(1.02); }
+    .tatkal-amt {
+      font-size: 20px; font-weight: 900;
+    }
+    .tatkal-card::before {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+      animation: rotate-bg 8s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotate-bg { 100% { transform: rotate(360deg); } }
+
+    /* ============================
        SUCCESS BANNER
     ============================ */
     .success-banner {
@@ -306,10 +365,13 @@
     .slot-available { color: var(--green); }
     .slot-limited { color: var(--orange); }
     .slot-full-text { color: #ff6b6b; }
-    .slot-check {
-      position: absolute; top: 5px; right: 7px;
-      font-size: 12px;
-      opacity: 0; transition: opacity .2s;
+    .slot.slot-available-bg {
+      background: rgba(0, 230, 118, 0.15);
+      border-color: rgba(0, 230, 118, 0.4);
+    }
+    .slot.slot-available-bg:hover:not(.slot-selected) {
+      background: rgba(0, 230, 118, 0.25);
+      border-color: rgba(0, 230, 118, 0.6);
     }
     .slot.slot-selected .slot-check { opacity: 1; }
 
@@ -543,6 +605,17 @@
     </div>
   </div>
 
+  <!-- TATKAL SECTION -->
+  <div class="tatkal-card">
+    <div class="tatkal-badge">⚡ Limited Time Offer</div>
+    <div class="tatkal-title">🔥 तत्काल (Tatkal) Booking</div>
+    <div class="tatkal-date" id="tatkalDateText">कल शाम 8:00 PM के लिए (Reserved)</div>
+    <a href="https://payments.cashfree.com/links?code=ra43b573n5ag_AAAAAAASxZQ" class="tatkal-btn" style="text-decoration:none;">
+      <span>₹999 Pay &amp; Book Now</span>
+      <span class="tatkal-amt">🚀</span>
+    </a>
+  </div>
+
   <!-- NOTICE -->
   <div class="notice">
     ⚠️ &nbsp;Training slot सीमित हैं। नीचे date और time slot चुनकर अभी book करें — देरी करने पर slot full हो सकता है!
@@ -555,7 +628,7 @@
     <!-- Calendar Header -->
     <div class="cal-header">
       <button class="cal-nav" id="prevMonth" onclick="changeMonth(-1)">&#8592;</button>
-      <div class="cal-month" id="calMonthLabel">March 2026</div>
+      <div class="cal-month" id="calMonthLabel">January 2027</div>
       <button class="cal-nav" id="nextMonth" onclick="changeMonth(1)">&#8594;</button>
     </div>
 
@@ -586,51 +659,8 @@
     </div>
   </div>
 
-  <!-- USER DETAILS FORM -->
-  <div class="card" id="formSection" style="opacity:.4; pointer-events:none; filter:grayscale(.5)">
-    <div class="card-title">👤 आपकी Details</div>
-
-    <div class="form-group">
-      <label class="form-label" for="uName">📛 पूरा नाम</label>
-      <input type="text" id="uName" class="form-input" placeholder="जैसे: Rahul Sharma"/>
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="uPhone">📱 Mobile Number</label>
-      <input type="tel" id="uPhone" class="form-input" placeholder="10 अंकों का नंबर"/>
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="uEmail">📧 Email (Optional)</label>
-      <input type="email" id="uEmail" class="form-input" placeholder="yourname@email.com"/>
-    </div>
-
-    <!-- Summary -->
-    <div class="summary-box">
-      <div class="summary-title">📋 Booking Summary</div>
-      <div class="summary-row">
-        <span class="summary-key">Course</span>
-        <span class="summary-val">Mind Reading Secret</span>
-      </div>
-      <div class="summary-row">
-        <span class="summary-key">Date</span>
-        <span class="summary-val gold" id="sumDate">— चुनें</span>
-      </div>
-      <div class="summary-row">
-        <span class="summary-key">Time</span>
-        <span class="summary-val gold" id="sumTime">— चुनें</span>
-      </div>
-      <div class="summary-row">
-        <span class="summary-key">Amount Paid</span>
-        <span class="summary-val" style="color:var(--green)">₹499 ✅</span>
-      </div>
-      <div class="summary-row">
-        <span class="summary-key">Mode</span>
-        <span class="summary-val">Online Training</span>
-      </div>
-    </div>
-  </div>
-
   <!-- CONFIRM BUTTON -->
-  <div class="confirm-wrap">
+  <div class="confirm-wrap" id="formSection" style="opacity:.4; pointer-events:none; filter:grayscale(.5)">
     <button class="confirm-btn" id="confirmBtn" disabled onclick="confirmBooking()">
       🎯 Slot Confirm करें
     </button>
@@ -638,33 +668,14 @@
 
 </div><!-- /page -->
 
-<!-- SUCCESS MODAL -->
 <div class="modal-overlay" id="successModal">
   <div class="modal-box">
     <div class="confetti">
       <span>🎉</span><span>⭐</span><span>🧠</span><span>🎊</span><span>✨</span>
     </div>
     <span class="modal-icon">🎉</span>
-    <div class="modal-title">Slot Booked! बधाई हो!</div>
-    <div class="modal-sub">आपका Mind Reading Training slot confirm हो गया है। Details WhatsApp/Email पर भेज दी जाएंगी।</div>
-    <div class="modal-detail">
-      <div class="modal-detail-row">
-        <span class="modal-detail-key">नाम</span>
-        <span class="modal-detail-val" id="modalName">—</span>
-      </div>
-      <div class="modal-detail-row">
-        <span class="modal-detail-key">Date</span>
-        <span class="modal-detail-val" id="modalDate">—</span>
-      </div>
-      <div class="modal-detail-row">
-        <span class="modal-detail-key">Time</span>
-        <span class="modal-detail-val" id="modalTime">—</span>
-      </div>
-      <div class="modal-detail-row">
-        <span class="modal-detail-key">Course</span>
-        <span class="modal-detail-val">Mind Reading Secret 🧠</span>
-      </div>
-    </div>
+    <div class="modal-title">Your booking confirm ✅</div>
+    <div class="modal-sub">आपका Mind Reading Training slot सफलतापूर्वक बुक हो गया है।</div>
     <button class="modal-close" onclick="closeModal()">✅ ठीक है, शुक्रिया!</button>
   </div>
 </div>
@@ -676,8 +687,11 @@
   let currentYear, currentMonth, selectedDate = null, selectedSlot = null;
 
   const today = new Date();
-  currentYear  = today.getFullYear();
-  currentMonth = today.getMonth();
+  const START_DATE = new Date(2027, 0, 3); // Jan 3, 2027
+
+  // Initial display month/year
+  currentYear  = START_DATE.getFullYear();
+  currentMonth = START_DATE.getMonth();
 
   // Fully booked dates (day numbers for current month; can be adjusted)
   // Sunday = 0 (off days — no training on Sundays)
@@ -740,7 +754,7 @@
         const cell = document.createElement('div');
         const cellDate = new Date(currentYear, currentMonth, d);
         const isToday  = (d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear());
-        const isPast   = cellDate < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const isPast   = cellDate < START_DATE;
         const isSunday = cellDate.getDay() === 0;
         const isBooked = Array.isArray(bookedDates) ? bookedDates.includes(d) : false;
         const isSelected = selectedDate &&
@@ -776,10 +790,10 @@
     if (currentMonth < 0)  { currentMonth = 11; currentYear--; }
 
     // Don't go before current month
-    if (currentYear < today.getFullYear() ||
-       (currentYear === today.getFullYear() && currentMonth < today.getMonth())) {
-      currentMonth = today.getMonth();
-      currentYear  = today.getFullYear();
+    // Don't go before Jan 2027
+    if (currentYear < 2027 || (currentYear === 2027 && currentMonth < 0)) {
+      currentMonth = 0;
+      currentYear  = 2027;
     }
     renderCalendar();
   }
@@ -795,10 +809,9 @@
     document.querySelectorAll('.cal-day.selected').forEach(el => el.classList.remove('selected'));
     cell.classList.add('selected');
 
-    // Update summary
+    // Update state and UI
     const dateStr = d + ' ' + MONTHS[m] + ' ' + y;
-    document.getElementById('sumDate').textContent = dateStr;
-    document.getElementById('sumTime').textContent = '— चुनें';
+
 
     // Enable time section
     const timeSection = document.getElementById('timeSection');
@@ -809,8 +822,19 @@
     // Render time slots
     renderSlots(d);
 
-    // Smooth scroll to slots
-    setTimeout(() => timeSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    // Enable confirm section
+    const formSection = document.getElementById('formSection');
+    if (formSection) {
+      formSection.style.opacity = '1';
+      formSection.style.pointerEvents = 'auto';
+      formSection.style.filter = 'none';
+    }
+
+    // Smooth scroll to confirm button
+    setTimeout(() => {
+      const el = formSection || timeSection;
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
 
     checkFormReady();
   }
@@ -861,9 +885,13 @@
 
         if (avail === 'full') {
           el.classList.add('slot-full');
+        } else if (avail === 'open' || avail === 'limited') {
+          el.classList.add('slot-available-bg');
+          el.addEventListener('click', () => selectSlot(idx, {time: slot.time, period: (slot.period || periodMap[idx])}, el));
         } else {
           el.addEventListener('click', () => selectSlot(idx, {time: slot.time, period: (slot.period || periodMap[idx])}, el));
         }
+        grid.appendChild(el);
     });
     } catch(e) {
       document.getElementById('slotsGrid').innerHTML = '<div style="color:red;font-size:10px;">Error slots: ' + e.message + '</div>';
@@ -878,15 +906,10 @@
     document.querySelectorAll('.slot').forEach(s => s.classList.remove('slot-selected'));
     cell.classList.add('slot-selected');
 
-    document.getElementById('sumTime').textContent = slotDataObj.time + ' (' + slotDataObj.period + ')';
-
-    // Enable form
     const formSection = document.getElementById('formSection');
-    formSection.style.opacity = '1';
-    formSection.style.pointerEvents = 'auto';
-    formSection.style.filter = 'none';
-
-    setTimeout(() => formSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    if (formSection) {
+      setTimeout(() => formSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
     checkFormReady();
   }
 
@@ -894,14 +917,9 @@
   // FORM VALIDATION → ENABLE BTN
   // ==============================
   function checkFormReady() {
-    const name  = document.getElementById('uName').value.trim();
-    const phone = document.getElementById('uPhone').value.trim();
-    const btn   = document.getElementById('confirmBtn');
+    const btn = document.getElementById('confirmBtn');
     
-    // Check if valid mobile (10 digits)
-    const phoneRegex = /^[0-9]{10}$/;
-    
-    if (selectedDate && selectedSlot && name.length >= 3 && phoneRegex.test(phone)) {
+    if (selectedDate) {
       btn.removeAttribute('disabled');
       btn.classList.add('ready');
     } else {
@@ -910,23 +928,18 @@
     }
   }
 
-  document.getElementById('uName').addEventListener('input', checkFormReady);
-  document.getElementById('uPhone').addEventListener('input', checkFormReady);
+
 
   // ==============================
   // CONFIRM BOOKING
   // ==============================
   function confirmBooking() {
-    const name  = document.getElementById('uName').value.trim();
-    const phone = document.getElementById('uPhone').value.trim();
-
-    if (!selectedDate || !selectedSlot || name.length < 2 || phone.length !== 10) return;
+    if (!selectedDate) return;
 
     const dateStr = selectedDate.d + ' ' + MONTHS[selectedDate.m] + ' ' + selectedDate.y;
 
-    document.getElementById('modalName').textContent = name;
-    document.getElementById('modalDate').textContent = dateStr;
-    document.getElementById('modalTime').textContent = selectedSlot.time + ' (' + selectedSlot.period + ')';
+    // document.getElementById('modalDate').textContent = dateStr;
+    // document.getElementById('modalTime').textContent = selectedSlot.time + ' (' + selectedSlot.period + ')';
 
     // Update step indicator
     document.querySelectorAll('.step')[2].classList.add('active');
@@ -940,9 +953,19 @@
   }
 
   // ==============================
+  // TATKAL LOGIC
+  // ==============================
+  function initTatkal() {
+    // Just static text as requested
+  }
+
+
+
+  // ==============================
   // INIT
   // ==============================
   renderCalendar();
+  initTatkal();
 </script>
 
 <!-- ========================================
